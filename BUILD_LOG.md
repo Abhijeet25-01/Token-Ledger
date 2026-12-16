@@ -9,3 +9,13 @@
 - **In Progress / Next (Day 2):**
   - Line up 3 real customer conversations (`CUSTOMER_CONVERSATIONS.md`).
   - Build the typed pricing catalog and deterministic cost & savings recommendation engine (`src/lib/`), plus 8+ automated unit tests.
+
+  ## Day 2 — 2026-12-16
+- **Shipped:**
+  - Built the typed pricing and quality-tier catalog (`pricing.ts`) covering all 6 providers and 17 models traced to `PRICING_SOURCES.md` and `MODEL_TIERS.md`.
+  - Built the deterministic cost and savings engine (`cost-engine.ts`) with `zod` input validation, baseline monthly spend calculations, quality-tier task routing (`frontier`, `balanced`, `cheapest`), prompt caching estimates, batch/off-peak savings, and non-stacking discount rules (such as Groq's batch vs. caching constraint).
+  - Added 9 automated Vitest unit tests (`cost-engine.test.ts`) verifying baseline math, zero-request edge cases, prompt caching, Groq non-stacking behavior, provider lock-in filters, portfolio ranking, and schema validation.
+- **What Broke & Changed:**
+  - One initial classification routing test expected `openai/gpt-oss-20b` ($0.075 input / $0.30 output) to win on cheapest cost, but on a 500-output-token workload `ministral-3-3b` ($0.10 input / $0.10 output) is cheaper overall; updated the test assertion to match exact output-weighted math.
+- **In Progress / Next (Day 3):**
+  - Build the CSV/JSON usage log parser (`csv-parser.ts`), sample workload presets, and the interactive Next.js calculator + results UI.
