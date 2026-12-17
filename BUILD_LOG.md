@@ -19,3 +19,13 @@
   - One initial classification routing test expected `openai/gpt-oss-20b` ($0.075 input / $0.30 output) to win on cheapest cost, but on a 500-output-token workload `ministral-3-3b` ($0.10 input / $0.10 output) is cheaper overall; updated the test assertion to match exact output-weighted math.
 - **In Progress / Next (Day 3):**
   - Build the CSV/JSON usage log parser (`csv-parser.ts`), sample workload presets, and the interactive Next.js calculator + results UI.
+
+  ## Day 3 — 2026-12-17
+- **Shipped:**
+  - Built the CSV/JSON usage log parser (`csv-parser.ts`) with row-level `zod` validation and clear error reporting.
+  - Added sample workload presets and a sample CSV snippet (`samples.ts`).
+  - Built the interactive TokenLedger calculator and ranked recommendations UI in `src/app/page.tsx` with quality guardrails, provider scope filters, workload editing, and CSV/JSON import.
+- **What Broke & Changed:**
+  - `tsc` flagged a wrong import location for `QualityPreference` (`./lib/pricing` instead of `./lib/cost-engine`); moved the import to `./lib/pricing` and verified clean type-checking and linting.
+- **In Progress / Next:**
+  - Conduct and document real user conversations (`CUSTOMER_CONVERSATIONS.md`) and finish remaining project documentation (`ARCHITECTURE.md`, `UNIT_ECONOMICS.md`, `README.md`).
