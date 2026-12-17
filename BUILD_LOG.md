@@ -29,3 +29,11 @@
   - `tsc` flagged a wrong import location for `QualityPreference` (`./lib/pricing` instead of `./lib/cost-engine`); moved the import to `./lib/pricing` and verified clean type-checking and linting.
 - **In Progress / Next:**
   - Conduct and document real user conversations (`CUSTOMER_CONVERSATIONS.md`) and finish remaining project documentation (`ARCHITECTURE.md`, `UNIT_ECONOMICS.md`, `README.md`).
+
+  ## Day 4 — 2026-12-17
+- **Shipped:**
+  - Wrote `ARCHITECTURE.md` documenting system structure, client-side data flow, and modeling edge cases (non-stacking discounts, amortized cache writes, output-weighted routing).
+  - Wrote `UNIT_ECONOMICS.md` outlining proposed pricing tiers, illustrative variable COGS, gross margins, and risks to validate.
+  - Updated `README.md` with feature summary, local setup steps, verification commands, and full project/documentation index.
+- **In Progress / Next:**
+  - Complete 3 real user discovery notes in `CUSTOMER_CONVERSATIONS.md` and run final CI verification (`vitest`, `tsc`, `lint`).
